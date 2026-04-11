@@ -3,7 +3,6 @@ import {useEffect, useState} from "react"
 
 function Tablero(props){
     const fila = ["t", "c", "a", "q", "k", "a", "c", "t"];
-    const [largo, ancho] = 8;
 
     function checarTorre(matriz, movimientos, x, y){
         let i = y;
@@ -92,16 +91,72 @@ function Tablero(props){
         for(let i = 0; i < 8; i++){
             for(let j = 0; j < 8; j++){
                 switch(matriz[i][j]){
+                    case " ":
+                        break;
                     case "i":
-                        
+                        if(turno){
+                            if(i>0){
+                                if(j<7){
+                                    if(matriz[i-1][j+1]==" ") peligros[i-1][j+1]="o";
+                                }
+                                if(j>0){
+                                    if(matriz[i-1][j-1]==" ") peligros[i-1][j-1]="o";
+                                }
+                            }
+                        }
+                        else{
+                            if(i<7){
+                                if(j<7){
+                                    if(matriz[i+1][j+1]==" ") peligros[i+1][j+1]="o";
+                                }
+                                if(j>0){
+                                    if(matriz[i+1][j-1]==" ") peligros[i+1][j-1]="o";
+                                }
+                            }
+                        }
+                        break;
+                    case "t":
+                        peligros = checarTorre(matriz, peligros, j, i);
+                        break;
+                    case "c":
+                        peligros = checarCaballo(peligros, j, i);
+                        break;
+                    case "a":
+                        peligros = checarAlfil(matriz, peligros, j, i);
+                        break;
+                    case "q":
+                        peligros = checarAlfil(matriz, peligros, j, i);
+                        peligros = checarTorre(matriz, peligros, j, i);
+                        break;
+                    case "k":
+                        if(i>0){
+                            if(j>0) peligros[i-1][j-1] = "o";
+                            if(j<7) peligros[i-1][j+1] = "o";
+                            peligros[i-1][j]="o";
+                        }
+                        if(i<7){
+                            if(j>0) peligros[i+1][j-1] = "o";
+                            if(j<7) peligros[i+1][j+1] = "o";
+                            peligros[i+1][j]="o";
+                        }
+                        if(j<7) peligros[i][j+1]="o";
+                        if(j>0) peligros[i][j-1]="o";
                         break;
                 }
             }
+        }
+        return peligros;
+    }
+
+    function checarRey(matriz, peligros, turno){
+        for(let i = 0; i < 8; i++){
+            for(let j = 0; j < 8; j++) if(matriz[i][j]=="k") return peligros[i][j]=="o";
         }
     }
 
     function checarMovimientos(matriz, turno){
         movimientos = matriz();
+        peligros = checarPeligro(matriz, turno);
         for(let i = 0; i < 8; i++){
             for(let j = 0; j < 8; j++){
                 switch(matriz[i][j]){
@@ -196,10 +251,11 @@ function Tablero(props){
 
     return(
         <>
-            <table>
-                <tbody>
+            <table key = "tabla">
+                <tbody key="cuerpo">
                     {tab.map((arr, i)=>{
                         let color = true;
+                        console.log(i);
                         return(
                             <tr key = {i}>
                                 {arr.map((e, j)=>{
