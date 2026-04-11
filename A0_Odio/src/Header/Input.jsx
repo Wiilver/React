@@ -1,12 +1,11 @@
 function Input(){
     return(
-        <input
-            className="Input"  id="busqueda" 
-            placeholder=" Ingrese algún código" 
-            type="number"  autoComplete="off"
-            tabIndex="1"
-        >
-        </input>
+        <input 
+            type="number" tabIndex="1"
+            placeholder="Ingrese algún código"
+            autoComplete="off" 
+            className="Input" id="input"     
+        />
     );
 }
 export default Input;

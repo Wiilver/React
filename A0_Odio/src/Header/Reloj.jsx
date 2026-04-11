@@ -1,7 +1,6 @@
 function Reloj(){
     return(
-        <div className = "Opcion" id = "hora"></div>
+        <div className="Reloj">12:00:00 a.m.</div>
     );
 }
-
-export default Reloj
+export default Reloj;

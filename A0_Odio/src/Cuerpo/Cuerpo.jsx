@@ -1,11 +1,9 @@
-import Resultados from "./Resultados";
-import Pro_Car from "./Pro_Car";
+import "./Cuerpo.css";
+
 function Cuerpo(){
     return(
-        <div className = "Cuerpo">
-            <Resultados/>
-            <div className="Linea"></div>
-            <Pro_Car/>
+        <div className="Cuerpo">
+
         </div>
     );
 }
