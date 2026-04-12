@@ -1,0 +1,16 @@
+.Cuerpo, .Tabla{
+    width: 100%;
+}
+
+.Cuerpo, .Tabla{
+    height: 70vh;
+}
+
+.Tabla{
+    border:0;
+    margin:0;
+    border-spacing: 0;
+}
+.Encabezados{
+    text-align: center;
+}

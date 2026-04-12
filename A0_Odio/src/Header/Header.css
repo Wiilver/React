@@ -1,0 +1,33 @@
+.Header{
+    background-color: blue;
+    height: 15vh;
+}
+
+.Encabezado, .Datos{
+    display:flex;
+    flex-direction: row;
+}
+
+.Encabezado, .Datos{
+    height: 50%;
+}
+
+.Reloj, .Detalle{
+    flex:1;
+    text-align: center;
+}
+
+.Titulo, .Controles{
+    width: 75%;
+}
+
+.Input{
+    width: 100%;
+    height: 100%;
+}
+
+.Input{
+    outline: none;
+    padding: 0;
+    border:0;
+}

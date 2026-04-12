@@ -5,8 +5,10 @@ import Reloj from "./Reloj";
 function Datos(){
     return(
         <div className="Datos">
-            <Input/>
-            <Opciones/>
+            <div className="Controles">
+                <Input/>
+                {<Opciones/> && 1==2}
+            </div>
             <Reloj/>
         </div>
     );
